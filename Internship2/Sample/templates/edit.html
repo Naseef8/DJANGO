@@ -1,0 +1,55 @@
+<html>
+    <head>
+        <title>EDIT</title>
+        <link rel="stylesheet" href="external.css">
+        <style>
+            p {
+                color:bisque;
+                font-size: xx-large;
+                font-weight: bolder;
+            }
+        </style>
+    </head>
+    <body>
+        <nav></nav>
+        <center><h2>User Details</h2></center>
+        <center>
+        <form action="/Myapp/edituser_post/" method="post">{% csrf_token %}
+            <label style="font-size: large " for="Name">Name:</label>
+            <input type="text" id="Name" value="{{val.Name}}"  name="user_name" required> <br><br>
+
+            <label for="Place">Place:</label>
+            <input type="text" id="Place" value="{{val.Place}}" name="Place"><br><br>
+
+
+            <label for="Gender">Gender:</label>
+            <input type="radio" value="Male" name="Gender" {% if val.Gender == 'Male' %} checked {% endif %}>Male 
+            <input type="radio" value="Female" name="Gender" {% if val.Gender == 'Female' %} checked {% endif %}>Female 
+            <input type="radio" value="Other" name="Gender" {% if val.Gender == 'Other' %} checked {% endif %}>Other <br><br>
+
+           
+
+            <label for="State">State:</label>
+            <select name="State" >
+                <option value="Kerala" {% if val.State == 'Kerala' %} selected {% endif %}>Kerala</option>
+                <option value="Tamil Nadu" {% if val.State == 'Tamil Nadu' %} selected {% endif %}>Tamil Nadu</option>
+                <option value="Karnataka" {% if val.State == 'Karnataka' %} selected {% endif %}>Karnataka</option>
+                <option value="Andhra Pradesh" {% if val.State == 'Andhra Pradesh' %} selected {% endif %}>Andhra Pradesh</option>
+                <option value="Telangana" {% if val.State == 'Telangana' %} selected {% endif %}>Telangana</option>
+                <option value="Sikkim" {% if val.State == 'Sikkim' %} selected {% endif %}>Sikkim</option>
+                <option value="Gujarat" {% if val.State == 'Gujarat' %} selected {% endif %}>Gujarat </option>
+            </select><br><br>
+
+            <label id="b" for="email">Email:</label>
+            <input type="email" id="email" value="{{val.Email}}" name="Email"><br><br>
+
+            <label for="Phone">Phone:</label>
+            <input type="tel" id="Phone" name="Phone" value="{{val.Phone}}"><br><br>
+
+            <input type="submit" value="Edit" >
+            
+
+        </form>
+        </center>
+    </body>
+</html>

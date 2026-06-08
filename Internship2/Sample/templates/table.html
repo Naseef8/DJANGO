@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><Table></Table></title>
+</head>
+<body>
+    <table border="1" cellpadding="0" style="width: 100%; text-align: left; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: antiquewhite;">
+                <th>Name</th>
+                <th>Place</th>
+                <th>Gender</th>
+                <th>State</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ i.Name }}</td>
+                <td>{{ i.Place }}</td>
+                <td>{{ i.Gender }}</td>
+                <td>{{ i.State }}</td>
+                <td>{{ i.Email }}</td>
+                <td>{{ i.Phone }}</td>
+                <td><a href="/Myapp/deleteuserdetails/{{i.id}}" style="color: brown;">Delete</a></td>
+                <td><a href="/Myapp/edituser/{{i.id}}" style="color: brown;">Edit</a></td>
+            </tr>
+            {% endfor %}
+            
+            <!-- <tr>
+                <td>Niya</td>
+                <td>Ponnani</td>
+                <td>Female</td>
+                <td>Kerala</td>
+                <td>niya@example.com</td>
+                <td>1234567890</td>
+                <td><a href="edit.php?id=1" style="color: brown;">Delete</a></td>
+            </tr>
+            <tr>
+                <td>Afnas</td>
+                <td>Thrissur</td>
+                <td>Male</td>
+                <td>Kerala</td>
+                <td>afnas@example.com</td>
+                <td>0987654321</td>
+                <td><a href="edit.php?id=2" style="color: brown;">Delete</a></td>
+            </tr>
+            <tr>
+                <td>Riya</td>
+                <td>Calicut</td>
+                <td>Female</td>
+                <td>Kerala</td>
+                <td>riya@example.com</td>
+                <td>1122334455</td>
+                <td><a href="edit.php?id=3" style="color: brown;">Delete</a></td>
+            </tr>
+            <tr>
+                <td>Arjun</td>
+                <td>Kochi</td>
+                <td>Male</td>
+                <td>Kerala</td>
+                <td>arjun@example.com</td>
+                <td>1122334455</td>
+                <td><a href="edit.php?id=4" style="color: brown;">Delete</a></td>
+            </tr> -->
+        </tbody>
+    </table>
